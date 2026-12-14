@@ -21,7 +21,7 @@ Instead of a long scrolling page, every section fills the screen (`100vh`) and o
 ## Project structure
 
 ```
-BELLA-VISTA/
+BELLA VISTA/
 ├── index.html
 ├── README.md
 ├── css/
@@ -30,38 +30,49 @@ BELLA-VISTA/
 │   └── responsive.css    # breakpoints
 ├── js/
 │   └── app.js            # all logic, in one file
-└── assets/
-    ├── images/
-    ├── videos/
-    ├── icons/
-    ├── logo/
-    └── fonts/
+└── assets/               # photos and videos (see below)
 ```
 
 ## Getting started
 
-1. Download or clone the project.
-2. Open the folder in VS Code.
-3. Right-click `index.html` and choose **Open with Live Server** (recommended so the videos autoplay reliably), or open the file directly in a browser.
+1. Open the project folder in VS Code.
+2. Right-click `index.html` and choose **Open with Live Server** (recommended so the videos autoplay reliably), or open the file directly in a browser.
 
-An internet connection is needed for Google Fonts and Font Awesome, which load from CDNs.
+An internet connection is needed for Google Fonts and Font Awesome, which load from CDNs. After changing CSS or JS, hard-refresh with `Ctrl + Shift + R`.
 
-## Adding your media
+## Media files
 
-The site shows an elegant gradient placeholder for any missing file, so you can add media at any time.
+All media lives in `assets/`. The site shows an elegant gradient placeholder for any missing image, so you can add files at any time.
 
-| Location | Files |
+| Section | File | Where it is set |
+|---|---|---|
+| Welcome and Home video | `bar view.mp4` | `index.html` |
+| Thank You video | `videos/ending.mp4` | `index.html` |
+| Chefs | `micro.jpg`, `isabella.jpg`, `olivia.jpg` | `index.html` |
+| Gallery | `inte.jpg`, `sign.jpg`, `bar.jpg`, `cooking.jpg`, `dinn.jpg` | `index.html` |
+| Reservation | `bella.jpg` | `index.html` |
+| Menu dishes | one photo per dish, named after the dish | `js/app.js` |
+
+### Menu photos
+
+Each menu card loads a photo named exactly after its dish from `assets/`, for example `Wagyu Steak.jpg`. Spaces and capital letters must match, because hosting servers are case-sensitive.
+
+| Category | Files |
 |---|---|
-| `assets/videos/` | `hero.mp4`, `ending.mp4` |
-| `assets/images/` | `chef-1.jpg` to `chef-3.jpg` |
-| | `gallery-1.jpg` to `gallery-5.jpg` |
-| | `reservation.jpg` |
-| | `starters-1.jpg` to `starters-4.jpg` |
-| | `mains-1.jpg` to `mains-4.jpg` |
-| | `desserts-1.jpg` to `desserts-4.jpg` |
-| | `drinks-1.jpg` to `drinks-4.jpg` |
+| Starters | `Seared Scallops.jpg`, `Beef Carpaccio.jpg`, `Burrata Tower.jpg`, `Lobster Bisque.jpg` |
+| Main Course | `Wagyu Steak.jpg`, `Atlantic Salmon.jpg`, `Truffle Pasta.jpg`, `Rack of Lamb.jpg` |
+| Desserts | `Chocolate Lava Cake.jpg`, `Crème Brûlée.jpg`, `Tiramisu Classico.jpg`, `Gold Leaf Soufflé.jpg` |
+| Drinks | `Bella Martini.jpg`, `Smoked Old Fashioned.jpg`, `Champagne Flight.jpg`, `Emerald Spritz.jpg` |
 
-Tips: keep videos under about 10 MB (1080p, H.264, muted) and compress images to WebP or optimized JPG.
+If a photo has a different name or type, add it as a fourth value on that dish's line in the `DISHES` object:
+
+```js
+['Wagyu Steak', 'Grilled wagyu with truffle butter sauce.', 68, 'my-steak.png'],
+```
+
+To keep menu photos in a different folder, change `IMAGE_DIR` at the top of `js/app.js`.
+
+Tips: keep videos under about 10 MB (1080p, H.264, muted), avoid spaces in new filenames where you can, and compress images to WebP or optimised JPG.
 
 ## Customising
 
@@ -76,19 +87,13 @@ Tips: keep videos under about 10 MB (1080p, H.264, muted) and compress images to
 }
 ```
 
-**Menu items:** edit the `DISHES` object at the top of `js/app.js` (name, description, price).
+**Menu items:** edit the `DISHES` object at the top of `js/app.js` (name, description, price, optional image).
 
 **Restaurant details:** update the address, phone, email and opening hours in `index.html` (Reservation and Contact sections).
 
 ## Code organisation
 
 `app.js` is split into labelled sections: Config and data, Utilities, Loader, Navigation, Menu, Gallery, Forms, Animations and Media, and Init. It runs inside a single IIFE, so nothing leaks into the global scope. `style.css` follows the same idea with numbered sections and shared variables.
-
-## Next steps
-
-- Connect the forms to a backend or a service such as Formspree or EmailJS.
-- Embed a Google Map in the contact section.
-- Add real images, videos and restaurant content.
 
 ## Controls
 
@@ -97,6 +102,12 @@ Tips: keep videos under about 10 MB (1080p, H.264, muted) and compress images to
 | Next page | Right or Down arrow, Next button, mouse wheel | Swipe left |
 | Previous page | Left or Up arrow, Previous button | Swipe right |
 | Jump to a page | Dock | Dock |
+
+## Next steps
+
+- Connect the forms to a backend or a service such as Formspree or EmailJS.
+- Embed a Google Map in the contact section.
+- Replace the sample restaurant details with real content.
 
 ## Tech stack
 

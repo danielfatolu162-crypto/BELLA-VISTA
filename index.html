@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Bella Vista – a luxury fine dining experience in Victoria Island, Lagos.">
+  <meta name="theme-color" content="#060907">
+  <title>BELLA VISTA | Luxury Fine Dining</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader__logo">BELLA VISTA</div>
+    <div class="loader__line"><span></span></div>
+    <p>Preparing your evening<span class="loader__count"> 0%</span></p>
+  </div>
+
+  <!-- Ambient layers -->
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <main id="stage">
+
+    <!-- 1. WELCOME -->
+    <section class="page" id="welcome" data-label="Welcome" aria-label="Welcome">
+      <video class="bg-video" autoplay muted loop playsinline preload="metadata"><source src="assets/bar%20view.mp4" type="video/mp4"></video>
+      <div class="scrim"></div>
+      <div class="center">
+        <span class="eyebrow" data-reveal>★ Est. 2026 ★</span>
+        <h1 class="display" data-reveal>BELLA <em>VISTA</em></h1>
+        <p class="lead" data-reveal>Handcrafted cuisine, rare vintages and world-class hospitality, composed into one unforgettable evening.</p>
+        <button class="btn btn--gold" data-go="home" data-reveal>Enter Restaurant <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- 2. HOME -->
+    <section class="page" id="home" data-label="Home" data-icon="fa-house" aria-label="Home">
+      <video class="bg-video" autoplay muted loop playsinline preload="none"><source src="assets/bar%20view.mp4" type="video/mp4"></video>
+      <div class="scrim"></div>
+      <div class="center">
+        <span class="eyebrow" data-reveal>Michelin Inspired</span>
+        <h1 class="display display--md" data-reveal>Where every meal becomes a <em>masterpiece</em></h1>
+        <p class="lead" data-reveal>Exceptional cuisine crafted with passion, elegance and unforgettable flavour.</p>
+        <div class="row" data-reveal>
+          <button class="btn btn--gold" data-go="menu">Explore Menu</button>
+          <button class="btn btn--glass" data-go="reservation">Reserve Table</button>
+        </div>
+      </div>
+      <ul class="chips" aria-label="Highlights" data-reveal>
+        <li><i class="fa-solid fa-star"></i> 4.9 rating</li>
+        <li><i class="fa-solid fa-wine-glass"></i> 400+ vintages</li>
+        <li><i class="fa-solid fa-award"></i> Chef's table</li>
+      </ul>
+    </section>
+
+    <!-- 3. MENU -->
+    <section class="page" id="menu" data-label="Menu" data-icon="fa-utensils" aria-label="Menu">
+      <div class="split">
+        <header class="intro">
+          <span class="eyebrow" data-reveal>Our Menu</span>
+          <h2 class="title" data-reveal>Signature <em>culinary</em> creations</h2>
+          <p data-reveal>Every dish is prepared with the finest seasonal ingredients, delivering a fine dining experience worth remembering.</p>
+          <div class="tabs" role="tablist" aria-label="Menu categories" data-reveal>
+            <button class="tab is-active" role="tab" data-cat="starters">Starters</button>
+            <button class="tab" role="tab" data-cat="mains">Main Course</button>
+            <button class="tab" role="tab" data-cat="desserts">Desserts</button>
+            <button class="tab" role="tab" data-cat="drinks">Drinks</button>
+          </div>
+        </header>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. CHEFS -->
+    <section class="page" id="chefs" data-label="Chefs" data-icon="fa-award" aria-label="Chefs">
+      <div class="split split--wide">
+        <header class="intro">
+          <span class="eyebrow" data-reveal>Our Chefs</span>
+          <h2 class="title" data-reveal>Meet the culinary <em>masters</em></h2>
+          <p data-reveal>Passion, creativity and decades of experience come together at every table.</p>
+          <blockquote class="quote" data-reveal>“Cooking is not just about ingredients, it's about creating unforgettable memories.”</blockquote>
+        </header>
+        <div class="chef-grid">
+          <article class="card chef" data-reveal>
+            <figure class="ph"><img src="assets/micro.jpg" alt="Marco Bellini"></figure>
+            <div class="card__body"><span class="tag">Executive Chef</span><h3>Marco Bellini</h3><p>18 years of international, Michelin-inspired cuisine.</p>
+              <p class="award"><i class="fa-solid fa-award"></i> Chef of the Year 2025</p>
+              <div class="socials"><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+          </article>
+          <article class="card chef" data-reveal>
+            <figure class="ph"><img src="assets/isabella.jpg" alt="Isabella Rossi"></figure>
+            <div class="card__body"><span class="tag">Head Chef</span><h3>Isabella Rossi</h3><p>Luxury Mediterranean cuisine and live-fire cooking.</p>
+              <p class="award"><i class="fa-solid fa-award"></i> Best Newcomer 2024</p>
+              <div class="socials"><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+          </article>
+          <article class="card chef" data-reveal>
+            <figure class="ph"><img src="assets/olivia.jpg" alt="Olivia Bennett"></figure>
+            <div class="card__body"><span class="tag">Pastry Chef</span><h3>Olivia Bennett</h3><p>Elegant pastries inspired by European tradition.</p>
+              <p class="award"><i class="fa-solid fa-award"></i> Golden Whisk 2025</p>
+              <div class="socials"><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALLERY -->
+    <section class="page" id="gallery" data-label="Gallery" data-icon="fa-camera" aria-label="Gallery">
+      <div class="split">
+        <header class="intro">
+          <span class="eyebrow" data-reveal>Our Gallery</span>
+          <h2 class="title" data-reveal>Every corner tells a <em>story</em></h2>
+          <p data-reveal>Interiors, signature plates, handcrafted cocktails and the moments in between.</p>
+          <ul class="stats" data-reveal>
+            <li><strong data-count="120" data-suffix="+">0</strong><span>Signature dishes</span></li>
+            <li><strong data-count="15" data-suffix="K+">0</strong><span>Happy guests</span></li>
+            <li><strong data-count="4.9" data-suffix="★">0</strong><span>Guest rating</span></li>
+          </ul>
+        </header>
+        <div class="bento">
+          <figure class="ph bento__a" data-reveal><img src="assets/inte.jpg" alt="Restaurant interior"></figure>
+          <figure class="ph" data-reveal><img src="assets/sign.jpg" alt="Signature dish"></figure>
+          <figure class="ph" data-reveal><img src="assets/bar.jpg" alt="Restaurant bar"></figure>
+          <figure class="ph" data-reveal><img src="assets/cooking.jpg" alt="Chef cooking"></figure>
+          <figure class="ph" data-reveal><img src="assets/dinn.jpg" alt="Dining table"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESERVATION -->
+    <section class="page" id="reservation" data-label="Reserve" data-icon="fa-calendar-days" aria-label="Reservation">
+      <div class="split">
+        <div class="panel">
+          <span class="eyebrow" data-reveal>Reserve a Table</span>
+          <h2 class="title" data-reveal>An evening to <em>remember</em></h2>
+          <form class="form" data-form="reservation" novalidate data-reveal>
+            <div class="field"><input id="rName" name="name" type="text" placeholder=" " required autocomplete="name"><label for="rName">Full name</label></div>
+            <div class="field"><input id="rEmail" name="email" type="email" placeholder=" " required autocomplete="email"><label for="rEmail">Email address</label></div>
+            <div class="grid2">
+              <div class="field"><input id="rDate" name="date" type="date" required><label for="rDate">Date</label></div>
+              <div class="field"><input id="rTime" name="time" type="time" required><label for="rTime">Time</label></div>
+              <div class="field"><select id="rGuests" name="guests" required><option value="" hidden></option><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8 Guests</option></select><label for="rGuests">Guests</label></div>
+              <div class="field"><select id="rOcc" name="occasion"><option value="" hidden></option><option>Birthday</option><option>Anniversary</option><option>Business Dinner</option><option>Romantic Date</option></select><label for="rOcc">Occasion</label></div>
+            </div>
+            <div class="field"><textarea id="rNote" name="note" rows="2" placeholder=" "></textarea><label for="rNote">Special request</label></div>
+            <button class="btn btn--gold" type="submit">Reserve Now <i class="fa-solid fa-arrow-right"></i></button>
+            <p class="form__status" role="status"></p>
+          </form>
+        </div>
+        <aside class="side">
+          <figure class="ph ph--tall" data-reveal><img src="assets/bella.jpg" alt="Bella Vista dining room"></figure>
+          <div class="glass hours" data-reveal>
+            <h3>Opening Hours</h3>
+            <ul><li>Mon – Fri <span>12:00 PM – 11:00 PM</span></li><li>Saturday <span>11:00 AM – Midnight</span></li><li>Sunday <span>12:00 PM – 10:00 PM</span></li></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="page" id="contact" data-label="Contact" data-icon="fa-phone" aria-label="Contact">
+      <div class="split">
+        <div class="intro">
+          <span class="eyebrow" data-reveal>Contact Us</span>
+          <h2 class="title" data-reveal>We'd love to <em>welcome</em> you</h2>
+          <div class="info">
+            <div class="glass" data-reveal><i class="fa-solid fa-location-dot"></i><div><h4>Visit</h4><p>24 Victoria Island, Lagos</p></div></div>
+            <div class="glass" data-reveal><i class="fa-solid fa-phone"></i><div><h4>Call</h4><p><a href="tel:+2348001234567">+234 800 123 4567</a></p></div></div>
+            <div class="glass" data-reveal><i class="fa-solid fa-envelope"></i><div><h4>Email</h4><p><a href="mailto:hello@bellavista.com">hello@bellavista.com</a></p></div></div>
+            <div class="glass map" data-reveal><i class="fa-solid fa-map-location-dot"></i><div><h4>Interactive map</h4><p>Google Maps will be integrated here.</p></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <form class="form" data-form="contact" novalidate data-reveal>
+            <h3>Send us a message</h3>
+            <div class="field"><input id="cName" name="name" type="text" placeholder=" " required autocomplete="name"><label for="cName">Your name</label></div>
+            <div class="field"><input id="cEmail" name="email" type="email" placeholder=" " required autocomplete="email"><label for="cEmail">Email address</label></div>
+            <div class="field"><input id="cSub" name="subject" type="text" placeholder=" " required><label for="cSub">Subject</label></div>
+            <div class="field"><textarea id="cMsg" name="message" rows="3" placeholder=" " required></textarea><label for="cMsg">Your message</label></div>
+            <button class="btn btn--gold" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            <p class="form__status" role="status"></p>
+          </form>
+          <div class="socials socials--lg" data-reveal>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THANK YOU -->
+    <section class="page" id="thanks" data-label="Thanks" data-icon="fa-heart" aria-label="Thank you">
+      <video class="bg-video" autoplay muted loop playsinline preload="none"><source src="assets/bar view.mp4" type="video/mp4"></video>
+      <div class="scrim"></div>
+      <div class="center">
+        <span class="eyebrow" data-reveal>Thank You</span>
+        <h1 class="display display--md" data-reveal>Thank you for visiting <em>Bella Vista</em></h1>
+        <p class="lead" data-reveal>Great food is temporary; unforgettable experiences last forever. We can't wait to welcome you.</p>
+        <div class="row" data-reveal>
+          <button class="btn btn--gold" data-go="reservation">Reserve Again <i class="fa-solid fa-calendar-check"></i></button>
+          <button class="btn btn--glass" data-go="home">Return Home <i class="fa-solid fa-house"></i></button>
+        </div>
+      </div>
+      <footer class="footer">
+        <strong>BELLA VISTA</strong>
+        <nav aria-label="Footer"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Reservations</a></nav>
+        <small>© 2026 Bella Vista. Crafted with passion.</small>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Controls -->
+  <button class="arrow arrow--prev" id="prevBtn" aria-label="Previous page"><i class="fa-solid fa-arrow-left"></i></button>
+  <button class="arrow arrow--next" id="nextBtn" aria-label="Next page"><i class="fa-solid fa-arrow-right"></i></button>
+  <nav class="dock" id="dock" aria-label="Page navigation"></nav>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

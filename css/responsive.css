@@ -1,0 +1,49 @@
+/* ==========================================================
+   BELLA VISTA – responsive.css
+   Laptop ≤1280 · Tablet ≤1024 · Mobile ≤680 · Small ≤380
+   ========================================================== */
+
+@media (max-width: 1280px) {
+  .split { gap: 2rem; }
+  .chef-grid { gap: .7rem; }
+}
+
+@media (max-width: 1024px) {
+  .page { align-items: start; padding-top: 4.5rem; }
+  .center, #thanks, .page:has(.center) { align-items: center; padding-top: var(--pad); }
+  .split, .split--wide { grid-template-columns: 1fr; gap: 1.6rem; }
+  .arrow { top: auto; bottom: 1.6rem; margin: 0; }
+  .arrow--prev { left: 1rem; } .arrow--next { right: 1rem; }
+  .bento { grid-auto-rows: 7rem; }
+  .ph--tall { aspect-ratio: 21 / 9; }
+}
+
+@media (max-width: 680px) {
+  :root { --dock-h: 6.2rem; }
+  .arrow { display: none; }                         /* swipe replaces arrows on phones */
+  .dock { max-width: calc(100vw - 1rem); overflow-x: auto; scrollbar-width: none; }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock__item { min-width: 3.1rem; padding: .55rem .6rem; }
+  .menu-grid, .chef-grid, .info, .grid2 { grid-template-columns: 1fr; }
+  .chef .ph { aspect-ratio: 16 / 11; }
+  .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 6.5rem; }
+  .bento__a { grid-column: span 2; }
+  .stats { gap: 1rem; }
+  .stats strong { font-size: 2rem; }
+  .chips { display: none; }
+  .btn { padding: .85rem 1.4rem; font-size: .72rem; }
+  .footer { position: static; margin-top: 2rem; justify-content: center; text-align: center; }
+  #thanks .center { margin-bottom: 0; }
+  .cursor { display: none; }
+}
+
+@media (max-width: 380px) {
+  .display { font-size: 2.6rem; }
+  .title { font-size: 2rem; }
+  .dock__item span { display: none; }
+  .row { flex-direction: column; width: 100%; }
+  .row .btn { justify-content: center; }
+}
+
+@media (max-height: 640px) and (min-width: 681px) { .lead { display: none; } .display { font-size: 4rem; } }
+@media (hover: none) { .cursor { display: none; } }
